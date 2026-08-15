@@ -1,0 +1,69 @@
+{
+  "medicines": [
+    {
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "fullName": "Paracetamol 500mg",
+      "notes": "Take after food. Max 4g per day.",
+      "expiryDate": "2026-08-28",
+      "quantity": 40,
+      "price": 12.50,
+      "brand": "Calpol"
+    },
+    {
+      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "fullName": "Amoxicillin 250mg",
+      "notes": "Complete the full course.",
+      "expiryDate": "2027-03-15",
+      "quantity": 3,
+      "price": 85.00,
+      "brand": "Moxikind"
+    },
+    {
+      "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+      "fullName": "Cetirizine 10mg",
+      "notes": "May cause drowsiness.",
+      "expiryDate": "2028-01-10",
+      "quantity": 120,
+      "price": 18.75,
+      "brand": "Cetzine"
+    },
+    {
+      "id": "2d4e8c11-9a77-4f0e-8c3a-1b6e9f0a4d21",
+      "fullName": "Insulin Regular 40IU",
+      "notes": "Keep refrigerated.",
+      "expiryDate": "2026-08-25",
+      "quantity": 4,
+      "price": 245.00,
+      "brand": "Humulin"
+    },
+    {
+      "id": "83f38ac7-3847-4f20-aa47-bbb58fd26e9d",
+      "fullName": "Azythromicin",
+      "notes": "1 dose per day.",
+      "expiryDate": "2027-06-10",
+      "quantity": 10,
+      "price": 35,
+      "brand": "citrizine"
+    }
+  ],
+  "sales": [
+    {
+      "id": "d48cf923-d7af-42e2-b9f3-4a1368c62a9b",
+      "medicineId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "medicineName": "Amoxicillin 250mg",
+      "quantitySold": 3,
+      "unitPrice": 85.00,
+      "total": 255.00,
+      "soldAt": "2026-08-15T14:39:42.5506496Z"
+    },
+    {
+      "id": "26814dfe-cd48-43a1-a55a-3081c312e993",
+      "medicineId": "83f38ac7-3847-4f20-aa47-bbb58fd26e9d",
+      "medicineName": "Azythromicin",
+      "quantitySold": 10,
+      "unitPrice": 35,
+      "total": 350,
+      "soldAt": "2026-08-15T15:18:35.342302Z"
+    }
+  ]
+}

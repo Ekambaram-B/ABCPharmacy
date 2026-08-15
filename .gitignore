@@ -1,0 +1,19 @@
+## Build results
+bin/
+obj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+
+## IDE
+.idea/
+.vscode/
+
+## OS
+Thumbs.db
+Desktop.ini
+
+## Runtime data copy (source of truth is project Data folder)
+Data/*.tmp

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ABC Pharmacy</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand-mark">
+        <span class="cross" aria-hidden="true">+</span>
+        <div>
+          <p class="eyebrow">Inventory</p>
+          <h1>ABC Pharmacy</h1>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn is-active" data-view="medicines" type="button">Medicines</button>
+        <button class="nav-btn" data-view="sales" type="button">Sale records</button>
+      </nav>
+      <div class="legend">
+        <p>Stock alerts</p>
+        <div class="swatch red"><span></span> Expires in under 30 days</div>
+        <div class="swatch yellow"><span></span> Quantity below 10</div>
+        <div class="swatch both"><span></span> Both conditions</div>
+      </div>
+    </aside>
+
+    <main>
+      <section id="view-medicines" class="view">
+        <header class="page-head">
+          <div>
+            <h2>Medicines</h2>
+            <p>Catalogue of stock on hand.</p>
+          </div>
+          <button id="open-add" class="btn primary" type="button">Add medicine</button>
+        </header>
+
+        <div class="toolbar">
+          <label class="search">
+            <span>Search by name</span>
+            <input id="search-name" type="search" placeholder="e.g. Paracetamol" autocomplete="off" />
+          </label>
+          <p id="medicine-count" class="muted"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Full name</th>
+                <th>Brand</th>
+                <th>Expiry date</th>
+                <th class="num">Quantity</th>
+                <th class="num">Price</th>
+                <th> </th>
+              </tr>
+            </thead>
+            <tbody id="medicine-rows"></tbody>
+          </table>
+          <p id="medicine-empty" class="empty hidden">No medicines match this search.</p>
+        </div>
+      </section>
+
+      <section id="view-sales" class="view hidden">
+        <header class="page-head">
+          <div>
+            <h2>Sale records</h2>
+            <p>Recording a sales .</p>
+          </div>
+          <button id="open-sale" class="btn primary" type="button">Record sale</button>
+        </header>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sold at (UTC)</th>
+                <th>Medicine</th>
+                <th class="num">Qty</th>
+                <th class="num">Unit price</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="sale-rows"></tbody>
+          </table>
+          <p id="sale-empty" class="empty hidden">No sales recorded yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="add-dialog">
+    <form id="add-form" method="dialog">
+      <h3>Add medicine</h3>
+      <label>Full name of the medicine
+        <input name="fullName" required maxlength="200" />
+      </label>
+      <label>Brand
+        <input name="brand" required maxlength="120" />
+      </label>
+      <label>Expiry date
+        <input name="expiryDate" type="date" required />
+      </label>
+      <div class="split">
+        <label>Quantity
+          <input name="quantity" type="number" min="0" step="1" required />
+        </label>
+        <label>Price
+          <input name="price" type="number" min="0" step="0.01" required />
+        </label>
+      </div>
+      <label>Notes
+        <textarea name="notes" rows="3" maxlength="500"></textarea>
+      </label>
+      <p id="add-error" class="error hidden"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn" type="button" id="cancel-add">Cancel</button>
+        <button class="btn primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sale-dialog">
+    <form id="sale-form" method="dialog">
+      <h3>Record sale</h3>
+      <label>Medicine
+        <select name="medicineId" required></select>
+      </label>
+      <label>Quantity sold
+        <input name="quantity" type="number" min="1" step="1" required />
+      </label>
+      <p id="sale-error" class="error hidden"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn" type="button" id="cancel-sale">Cancel</button>
+        <button class="btn primary" type="submit">Record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>
